@@ -32,6 +32,9 @@ vagas-radar = "vagas_radar.main:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+vagas_radar = ["templates/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
