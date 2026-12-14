@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vagas_user
+      POSTGRES_PASSWORD: vagas_password
+      POSTGRES_DB: vagas_radar
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://vagas_user:vagas_password@db:5432/vagas_radar
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
