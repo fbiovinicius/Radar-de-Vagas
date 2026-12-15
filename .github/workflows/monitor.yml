@@ -2,8 +2,8 @@ name: Vagas Radar
 
 on:
   schedule:
-    # Executa coleta + envio da newsletter a cada 4 horas (6x por dia)
-    - cron: "0 */4 * * *"
+    # Executa coleta + envio da newsletter a cada 4 horas em minuto fora de pico (evita filas do :00 no GitHub Actions)
+    - cron: "17 */4 * * *"
   workflow_dispatch:
     inputs:
       mode:

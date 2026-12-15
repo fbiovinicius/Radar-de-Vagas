@@ -152,8 +152,15 @@ class EmailNewsletterNotifier(BaseNotifier):
                 response = client.post(RESEND_API_URL, headers=headers, json=payload)
                 response.raise_for_status()
             return job_count
+        except httpx.HTTPStatusError as exc:
+            logger.warning(
+                "Erro HTTP ao enviar newsletter via Resend (%d): %s",
+                exc.response.status_code,
+                exc.response.text,
+            )
+            return 0
         except httpx.HTTPError as exc:
-            logger.warning("Erro ao enviar newsletter via Resend: %s", exc)
+            logger.warning("Erro de rede ao enviar newsletter via Resend: %s", exc)
             return 0
 
     def _send_via_smtp(self, subject: str, html_content: str, job_count: int) -> int:
