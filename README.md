@@ -49,7 +49,7 @@ O **Radar de Vagas** automatiza todo esse processo: monitora 7 fontes de forma p
 
 ```mermaid
 flowchart TD
-    A["GitHub Actions (Cron a cada 4h)"] --> B["CLI: vagas-radar --mode all"]
+    A["GitHub Actions (Cron 2x ao dia)"] --> B["CLI: vagas-radar --mode all"]
     B --> C["Scrapers (Adapter Pattern) - GitHub, Gupy, Greenhouse, IEL, CIEE, Programathor, LinkedIn"]
     C --> D["JobClassifier - Estágio + Manaus/100% Remoto + Tech/Dados/Computação"]
     D --> E[("PostgreSQL (Neon) / SQLite - Deduplicação SHA-256")]
@@ -77,7 +77,7 @@ flowchart TD
 
 ```text
 Radar-de-Vagas/
-├── .github/workflows/monitor.yml      # Pipeline agendado (a cada 4h) + disparo manual
+├── .github/workflows/monitor.yml      # Pipeline agendado (2x ao dia) + disparo manual
 ├── src/vagas_radar/
 │   ├── config.py                      # Configurações tipadas via variáveis de ambiente
 │   ├── main.py                        # CLI (--mode monitor | newsletter | all, --dry-run, --csv)
